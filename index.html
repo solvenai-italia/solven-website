@@ -50,14 +50,17 @@ footer{border-top:1px solid var(--line);padding:25px 0 38px;color:var(--muted);f
 @keyframes drift{from{transform:translateY(0)}to{transform:translateY(-10px)}}
 .nexus{position:absolute;right:0;top:70px;width:180px;height:180px;border:1px solid rgba(103,232,249,.35);border-radius:50%;animation:drift 7s ease-in-out infinite alternate;pointer-events:none}
 .nexus:before{content:"";position:absolute;inset:28px;border:1px solid rgba(139,92,246,.5);transform:rotate(45deg)}
-@media(max-width:760px){nav{display:none}.grid,.process,.pains{grid-template-columns:1fr}.hero{padding:72px 0 60px}.nexus{display:none}.wrap{width:min(100% - 28px,1120px)}}
+.menu-btn{display:none;background:var(--glass);border:1px solid var(--line);color:var(--text);border-radius:9px;min-width:44px;min-height:44px;font-size:20px;cursor:pointer}
+@media(max-width:760px){.menu-btn{display:grid;place-items:center}nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(11,13,18,.97);border-bottom:1px solid var(--line);padding:8px 20px 16px}nav.open{display:flex}nav a{padding:14px 4px;min-height:44px;border-bottom:1px solid var(--line)}header{position:sticky}.grid,.process,.pains{grid-template-columns:1fr}.hero{padding:72px 0 60px}.nexus{display:none}.wrap{width:min(100% - 28px,1120px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.nexus{animation:none}*{transition:none!important}}
 </style>
 </head>
 <body>
+<a href="#servizi" style="position:absolute;left:-9999px" onfocus="this.style.left='12px';this.style.top='12px';this.style.zIndex=99;this.style.background='#0b0d12';this.style.padding='10px'" onblur="this.style.left='-9999px'">Salta ai servizi</a>
 <header><div class="wrap header-in">
 <a class="brand" href="#" aria-label="SOLVEN Home"><span class="mark" aria-hidden="true">S</span><span>SOLVEN</span></a>
-<nav aria-label="Navigazione principale"><a href="#servizi">Servizi</a><a href="#metodo">Metodo</a><a href="#contatti">Contatti</a></nav>
+<button class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Apri menu">☰</button>
+<nav id="site-nav" aria-label="Navigazione principale"><a href="#servizi">Servizi</a><a href="#metodo">Metodo</a><a href="#contatti">Contatti</a></nav>
 <a class="cta" href="#contatti">Parliamone</a>
 </div></header>
 <main class="wrap">
@@ -94,6 +97,13 @@ footer{border-top:1px solid var(--line);padding:25px 0 38px;color:var(--muted);f
 </div></section>
 </main>
 <footer class="wrap"><span>© <span id="year">2026</span> SOLVEN. Tutti i diritti riservati.</span><span>Solutions that move businesses forward.</span></footer>
-<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+const btn=document.querySelector(".menu-btn"),nav=document.getElementById("site-nav");
+function setMenu(open){nav.classList.toggle("open",open);btn.setAttribute("aria-expanded",open);btn.setAttribute("aria-label",open?"Chiudi menu":"Apri menu");}
+btn.addEventListener("click",()=>setMenu(!nav.classList.contains("open")));
+nav.addEventListener("click",e=>{if(e.target.tagName==="A")setMenu(false);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open")){setMenu(false);btn.focus();}});
+</script>
 </body>
 </html>
