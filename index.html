@@ -1,534 +1,99 @@
-
 <!doctype html>
 <html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
-<meta name="description" content="SOLVEN — Soluzioni creative, digitali e tecnologiche per far crescere le attività.">
-<meta name="theme-color" content="#101219">
-
-<title>SOLVEN — Solutions that move businesses forward</title>
-
+<title>SOLVEN — Idee chiare. Soluzioni concrete.</title>
+<meta name="description" content="SOLVEN — Soluzioni creative, digitali e tecnologiche per far crescere le attività. Creative & Print e IT & Automation.">
+<meta name="theme-color" content="#0b0d12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SOLVEN — Idee chiare. Soluzioni concrete.">
+<meta property="og:description" content="We turn complexity into capability. Soluzioni creative, digitali e tecnologiche per le attività.">
+<meta property="og:url" content="https://www.solvenai.it/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d12'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%238b5cf6' font-family='sans-serif' font-weight='800'%3ES%3C/text%3E%3C/svg%3E">
 <style>
-:root {
-  color-scheme: dark;
-  --bg: #101219;
-  --panel: #181c26;
-  --text: #f4f5f7;
-  --muted: #a9afbd;
-  --line: #2c3240;
-  --accent: #b17ae8;
-  --mint: #70d1c5;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  background:
-    radial-gradient(ellipse at 85% 0%, #30213f 0, transparent 34%),
-    var(--bg);
-  color: var(--text);
-  font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-a:focus-visible {
-  outline: 2px solid var(--mint);
-  outline-offset: 4px;
-}
-
-.wrap {
-  width: min(1120px, calc(100% - 40px));
-  margin: auto;
-}
-
-/* HEADER */
-
-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 24px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-weight: 800;
-  letter-spacing: .18em;
-}
-
-.mark {
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  border: 1px solid #9f72d0;
-  border-radius: 10px;
-  color: var(--accent);
-  font-size: 23px;
-}
-
-nav {
-  display: flex;
-  gap: 26px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-nav a:hover {
-  color: var(--mint);
-}
-
-/* HERO */
-
-.hero {
-  padding: 105px 0 90px;
-  max-width: 850px;
-}
-
-.eyebrow {
-  color: var(--mint);
-  font-size: 12px;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  font-weight: 700;
-}
-
-h1 {
-  font-size: clamp(44px, 7vw, 78px);
-  line-height: 1.02;
-  letter-spacing: -.055em;
-  margin: 20px 0 24px;
-}
-
-.gradient {
-  background: linear-gradient(100deg, #d7b6ff, #79d9cc);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.lead {
-  font-size: clamp(18px, 2.2vw, 21px);
-  color: var(--muted);
-  max-width: 690px;
-}
-
-.actions {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-  margin-top: 34px;
-}
-
-/* BUTTONS */
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 13px 20px;
-  border-radius: 8px;
-  font-weight: 700;
-  border: 1px solid var(--line);
-  transition: .2s ease;
-}
-
-.btn:hover {
-  transform: translateY(-2px);
-}
-
-.primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #17111f;
-}
-
-.primary:hover {
-  background: #c59af0;
-}
-
-.secondary:hover {
-  border-color: var(--mint);
-}
-
-/* SECTIONS */
-
-section {
-  padding: 72px 0;
-  border-top: 1px solid var(--line);
-}
-
-h2 {
-  font-size: clamp(30px, 4vw, 42px);
-  letter-spacing: -.035em;
-  margin: 8px 0 14px;
-}
-
-.intro {
-  color: var(--muted);
-  max-width: 660px;
-}
-
-/* SERVICE CARDS */
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  margin-top: 30px;
-}
-
-.card {
-  background: linear-gradient(145deg, #1c202b, #151821);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 28px;
-}
-
-.num {
-  color: var(--mint);
-  font-size: 12px;
-  letter-spacing: .15em;
-}
-
-.card h3 {
-  font-size: 23px;
-  margin: 12px 0;
-}
-
-.card p,
-.card li {
-  color: var(--muted);
-}
-
-ul {
-  padding-left: 19px;
-  margin-bottom: 0;
-}
-
-/* PROCESS */
-
-.process {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin-top: 30px;
-}
-
-.step {
-  border-left: 2px solid var(--accent);
-  padding: 4px 18px;
-}
-
-.step strong {
-  display: block;
-  font-size: 18px;
-  margin-bottom: 7px;
-}
-
-.step span {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-/* CONTACT */
-
-.contact {
-  background: linear-gradient(120deg, #241c31, #17242a);
-  border: 1px solid #4a3a5b;
-  border-radius: 16px;
-  padding: clamp(26px, 5vw, 52px);
-  margin: 30px 0 80px;
-}
-
-.contact p {
-  color: var(--muted);
-  max-width: 620px;
-}
-
-.contact-email {
-  display: inline-block;
-  margin-top: 20px;
-  color: var(--mint);
-  font-weight: 700;
-  border-bottom: 1px solid var(--mint);
-}
-
-.contact-email:hover {
-  color: #b8fff3;
-}
-
-/* FOOTER */
-
-footer {
-  border-top: 1px solid var(--line);
-  padding: 25px 0 38px;
-  color: var(--muted);
-  font-size: 13px;
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-/* MOBILE */
-
-@media(max-width: 700px) {
-  nav {
-    gap: 12px;
-    font-size: 12px;
-  }
-
-  .grid,
-  .process {
-    grid-template-columns: 1fr;
-  }
-
-  .hero {
-    padding: 76px 0 65px;
-  }
-
-  .wrap {
-    width: min(100% - 28px, 1120px);
-  }
-}
-
-@media(max-width: 380px) {
-  header {
-    align-items: flex-start;
-    gap: 16px;
-  }
-
-  nav {
-    gap: 8px;
-    font-size: 11px;
-  }
-}
+:root{color-scheme:dark;--bg:#0b0d12;--graphite:#151923;--glass:rgba(255,255,255,.04);--text:#f4f5f7;--muted:#b6bcc9;--line:rgba(255,255,255,.12);--violet:#8b5cf6;--violet2:#b17ae8;--cyan:#67e8f9;--mint:#70d1c5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(900px 500px at 85% -5%,rgba(139,92,246,.28),transparent 60%),radial-gradient(700px 420px at 0% 20%,rgba(103,232,249,.12),transparent 55%),var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px;border-radius:6px}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(11,13,18,.72);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.18em}
+.mark{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--violet);border-radius:11px;color:var(--violet2);font-size:24px;background:var(--glass)}
+nav{display:flex;gap:24px;color:var(--muted);font-size:14px}nav a:hover{color:var(--cyan)}
+.cta{padding:10px 16px;border-radius:9px;background:var(--violet);color:#fff;font-weight:700}
+.hero{padding:96px 0 80px;max-width:880px;position:relative}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+h1{font-size:clamp(44px,7.5vw,82px);line-height:1.02;letter-spacing:-.055em;margin:20px 0 18px}
+.gradient{background:linear-gradient(100deg,var(--violet2),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.support{font-size:clamp(18px,2.4vw,22px);color:var(--text);font-weight:600;margin:0 0 10px}
+.lead{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:700px}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;padding:13px 20px;border-radius:9px;font-weight:700;border:1px solid var(--line);background:var(--glass)}
+.btn.primary{background:var(--violet);border-color:var(--violet);color:#fff}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.035em;margin:8px 0 14px}
+.intro{color:var(--muted);max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:16px;padding:28px}
+.num{color:var(--cyan);font-size:12px;letter-spacing:.15em;font-weight:700}
+.card h3{font-size:24px;margin:12px 0}.card p,.card li{color:var(--muted)}ul{padding-left:19px;margin-bottom:0}
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.pain{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--glass)}.pain strong{display:block;margin-bottom:6px}.pain span{color:var(--muted);font-size:14px}
+.process{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.step{border-left:2px solid var(--violet);padding:4px 18px}.step strong{display:block;font-size:18px;margin-bottom:7px}.step span{color:var(--muted);font-size:14px}
+.contact{background:linear-gradient(120deg,rgba(139,92,246,.22),rgba(103,232,249,.10));border:1px solid var(--line);border-radius:18px;padding:clamp(26px,5vw,52px);margin:30px 0 80px}
+.contact p{color:var(--muted);max-width:620px}
+.contact-email{display:inline-block;margin-top:20px;color:var(--cyan);font-weight:700;border-bottom:1px solid var(--cyan)}
+footer{border-top:1px solid var(--line);padding:25px 0 38px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@keyframes drift{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+.nexus{position:absolute;right:0;top:70px;width:180px;height:180px;border:1px solid rgba(103,232,249,.35);border-radius:50%;animation:drift 7s ease-in-out infinite alternate;pointer-events:none}
+.nexus:before{content:"";position:absolute;inset:28px;border:1px solid rgba(139,92,246,.5);transform:rotate(45deg)}
+@media(max-width:760px){nav{display:none}.grid,.process,.pains{grid-template-columns:1fr}.hero{padding:72px 0 60px}.nexus{display:none}.wrap{width:min(100% - 28px,1120px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.nexus{animation:none}*{transition:none!important}}
 </style>
 </head>
-
 <body>
-
-<div class="wrap">
-
-<header>
-  <a class="brand" href="#" aria-label="SOLVEN Home">
-    <span class="mark">S</span>
-    <span>SOLVEN</span>
-  </a>
-
-  <nav aria-label="Navigazione principale">
-    <a href="#servizi">Servizi</a>
-    <a href="#metodo">Metodo</a>
-    <a href="#contatti">Contatti</a>
-  </nav>
-</header>
-
-<main>
-
-<!-- HERO -->
-
-<div class="hero">
-
-  <div class="eyebrow">
-    Creative · Digital · Technology
-  </div>
-
-  <h1>
-    Idee chiare.<br>
-    <span class="gradient">Soluzioni concrete.</span>
-  </h1>
-
-  <p class="lead">
-    Aiutiamo le attività a presentarsi meglio, lavorare in modo
-    più semplice e trasformare le idee in strumenti utili per il business.
-  </p>
-
-  <div class="actions">
-
-    <a class="btn primary"
-       href="mailto:info@solvenai.it?subject=Parliamo%20del%20mio%20progetto">
-      Parliamo del tuo progetto
-    </a>
-
-    <a class="btn secondary" href="#servizi">
-      Scopri cosa facciamo
-    </a>
-
-  </div>
-
+<header><div class="wrap header-in">
+<a class="brand" href="#" aria-label="SOLVEN Home"><span class="mark" aria-hidden="true">S</span><span>SOLVEN</span></a>
+<nav aria-label="Navigazione principale"><a href="#servizi">Servizi</a><a href="#metodo">Metodo</a><a href="#contatti">Contatti</a></nav>
+<a class="cta" href="#contatti">Parliamone</a>
+</div></header>
+<main class="wrap">
+<div class="hero"><div class="nexus" aria-hidden="true"></div>
+<div class="eyebrow">Creative · Digital · Technology</div>
+<h1>Idee chiare.<br><span class="gradient">Soluzioni concrete.</span></h1>
+<p class="support">We turn complexity into capability.</p>
+<p class="lead">Aiutiamo le attività a presentarsi meglio, lavorare in modo più semplice e trasformare le idee in strumenti utili per il business.</p>
+<div class="actions"><a class="btn primary" href="mailto:info@solvenai.it?subject=Parliamo%20del%20mio%20progetto">Parliamo del tuo progetto</a><a class="btn" href="#servizi">Scopri cosa facciamo</a></div>
 </div>
-
-<!-- SERVICES -->
-
-<section id="servizi">
-
-  <div class="eyebrow">Cosa facciamo</div>
-
-  <h2>Due aree. Un unico obiettivo.</h2>
-
-  <p class="intro">
-    Dalla comunicazione visiva agli strumenti digitali:
-    partiamo dal problema reale e costruiamo una soluzione
-    proporzionata alle esigenze dell'attività.
-  </p>
-
-  <div class="grid">
-
-    <article class="card">
-
-      <div class="num">01 / CREATIVE & PRINT</div>
-
-      <h3>Creatività e stampa</h3>
-
-      <p>
-        Materiali professionali per comunicare con coerenza
-        e farsi ricordare.
-      </p>
-
-      <ul>
-        <li>Grafica e identità visiva</li>
-        <li>Flyer, brochure e cataloghi</li>
-        <li>Materiali promozionali</li>
-        <li>Preparazione file per la stampa</li>
-      </ul>
-
-    </article>
-
-    <article class="card">
-
-      <div class="num">02 / IT & AUTOMATION</div>
-
-      <h3>IT e automazione</h3>
-
-      <p>
-        Soluzioni digitali pratiche per ridurre attività ripetitive
-        e migliorare il lavoro quotidiano.
-      </p>
-
-      <ul>
-        <li>Supporto e consulenza IT</li>
-        <li>Siti web e presenza online</li>
-        <li>Configurazione WhatsApp Business</li>
-        <li>Automazione di processi e flussi di lavoro</li>
-      </ul>
-
-    </article>
-
-  </div>
-
-</section>
-
-<!-- METHOD -->
-
-<section id="metodo">
-
-  <div class="eyebrow">Il nostro approccio</div>
-
-  <h2>Prima capiamo. Poi costruiamo.</h2>
-
-  <p class="intro">
-    Niente strumenti complicati o costi inutili:
-    ogni progetto comincia da un confronto e da un obiettivo misurabile.
-  </p>
-
-  <div class="process">
-
-    <div class="step">
-      <strong>01 — Ascolto</strong>
-      <span>
-        Comprendiamo l'attività, le necessità e il risultato desiderato.
-      </span>
-    </div>
-
-    <div class="step">
-      <strong>02 — Proposta</strong>
-      <span>
-        Definiamo una soluzione chiara, tempi e costi prima di iniziare.
-      </span>
-    </div>
-
-    <div class="step">
-      <strong>03 — Realizzazione</strong>
-      <span>
-        Lavoriamo per passaggi, condividendo gli aggiornamenti.
-      </span>
-    </div>
-
-  </div>
-
-</section>
-
-<!-- CONTACT -->
-
-<section id="contatti">
-
-  <div class="contact">
-
-    <div class="eyebrow">Parliamone</div>
-
-    <h2>Hai un progetto in mente?</h2>
-
-    <p>
-      Raccontaci di cosa hai bisogno.
-      Ti risponderemo per capire insieme il prossimo passo.
-    </p>
-
-    <a class="btn primary"
-       href="mailto:info@solvenai.it?subject=Richiesta%20informazioni%20SOLVEN">
-      Invia una richiesta
-    </a>
-
-    <br>
-
-    <a class="contact-email"
-       href="mailto:info@solvenai.it">
-      info@solvenai.it
-    </a>
-
-  </div>
-
-</section>
-
+<section aria-labelledby="problemi"><div class="eyebrow">Il punto di partenza</div><h2 id="problemi">Dalla complessità alla capacità.</h2>
+<div class="pains">
+<div class="pain"><strong>Immagine debole</strong><span>Materiali incoerenti che non fanno ricordare l’attività.</span></div>
+<div class="pain"><strong>Lavoro ripetitivo</strong><span>Processi manuali che consumano tempo ogni giorno.</span></div>
+<div class="pain"><strong>Presenza online assente</strong><span>Strumenti digitali mancanti o difficili da usare.</span></div>
+</div></section>
+<section id="servizi"><div class="eyebrow">Cosa facciamo</div><h2>Due aree. Un unico obiettivo.</h2>
+<p class="intro">Dalla comunicazione visiva agli strumenti digitali: partiamo dal problema reale e costruiamo una soluzione proporzionata alle esigenze dell’attività.</p>
+<div class="grid">
+<article class="card"><div class="num">01 / CREATIVE &amp; PRINT</div><h3>Creatività e stampa</h3><p>Materiali professionali per comunicare con coerenza e farsi ricordare.</p><ul><li>Grafica e identità visiva</li><li>Flyer, brochure e cataloghi</li><li>Materiali promozionali</li><li>Preparazione file per la stampa</li></ul></article>
+<article class="card"><div class="num">02 / IT &amp; AUTOMATION</div><h3>IT e automazione</h3><p>Soluzioni digitali pratiche per ridurre attività ripetitive e migliorare il lavoro quotidiano.</p><ul><li>Supporto e consulenza IT</li><li>Siti web e presenza online</li><li>Configurazione WhatsApp Business</li><li>Automazione di processi e flussi di lavoro</li></ul></article>
+</div></section>
+<section id="metodo"><div class="eyebrow">Il nostro approccio</div><h2>Prima capiamo. Poi costruiamo.</h2>
+<p class="intro">Niente strumenti complicati o costi inutili: ogni progetto comincia da un confronto e da un obiettivo misurabile.</p>
+<div class="process">
+<div class="step"><strong>01 — Ascolto</strong><span>Comprendiamo l’attività, le necessità e il risultato desiderato.</span></div>
+<div class="step"><strong>02 — Proposta</strong><span>Definiamo una soluzione chiara, tempi e costi prima di iniziare.</span></div>
+<div class="step"><strong>03 — Realizzazione</strong><span>Lavoriamo per passaggi, condividendo gli aggiornamenti.</span></div>
+</div></section>
+<section id="contatti"><div class="contact"><div class="eyebrow">Parliamone</div><h2>Hai un progetto in mente?</h2>
+<p>Raccontaci di cosa hai bisogno. Ti risponderemo per capire insieme il prossimo passo.</p>
+<a class="btn primary" href="mailto:info@solvenai.it?subject=Richiesta%20informazioni%20SOLVEN">Invia una richiesta</a><br>
+<a class="contact-email" href="mailto:info@solvenai.it">info@solvenai.it</a>
+</div></section>
 </main>
-
-<!-- FOOTER -->
-
-<footer>
-
-  <span>
-    © <span id="year">2026</span> SOLVEN.
-    Tutti i diritti riservati.
-  </span>
-
-  <span>
-    Solutions that move businesses forward.
-  </span>
-
-</footer>
-
-</div>
-
-<script>
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-</script>
-
+<footer class="wrap"><span>© <span id="year">2026</span> SOLVEN. Tutti i diritti riservati.</span><span>Solutions that move businesses forward.</span></footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
 </body>
 </html>
